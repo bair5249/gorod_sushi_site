@@ -21,3 +21,7 @@ static/photos/
 Thumbs.db
 
 *.db
+
+__pycache__/
+*.pyc
+*.pyo
