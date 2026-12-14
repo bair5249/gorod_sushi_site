@@ -42,12 +42,6 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Если файла `requirements.txt` ещё нет, создай его:
-
-```bash
-pip freeze > requirements.txt
-```
-
 ### 3. Инициализация базы и наполнение меню
 
 ```bash
