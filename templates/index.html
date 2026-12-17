@@ -12,6 +12,8 @@
         .card p { color: #666; font-size: 0.9rem; }
         .price { color: #d32f2f; font-weight: bold; font-size: 1.1rem; margin-top: 10px; }
         .empty { text-align: center; color: #999; margin-top: 40px; }
+        .btn { display: inline-block; margin-top: 10px; background: #d32f2f; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: bold; }
+        .btn:hover { background: #b71c1c; }
     </style>
 </head>
 <body>
@@ -23,6 +25,7 @@
             <h2>{{ dish.name }}</h2>
             <p>{{ dish.description }}</p>
             <div class="price">{{ "%.0f"|format(dish.price) }} ₽</div>
+            <a href="/order/{{ dish.id }}" class="btn">Заказать</a>
         </div>
         {% endfor %}
     </div>

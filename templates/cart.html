@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Корзина — Город Суши</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f5f5f5; padding: 40px; }
+        .box { background: white; max-width: 520px; margin: 0 auto; padding: 30px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        h1 { color: #d32f2f; margin-top: 0; }
+        .item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 10px 0; }
+        .total { font-weight: bold; font-size: 1.2rem; margin: 15px 0; text-align: right; }
+        .remove { color: #999; text-decoration: none; font-size: 0.9rem; border: none; background: none; cursor: pointer; }
+        .remove:hover { color: #d32f2f; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        button.submit-btn { margin-top: 20px; width: 100%; background: #d32f2f; color: white; border: none; padding: 12px; font-size: 1rem; border-radius: 6px; cursor: pointer; }
+        button.submit-btn:hover { background: #b71c1c; }
+        .empty { text-align: center; color: #999; }
+        a { color: #d32f2f; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>🛒 Корзина</h1>
+        {% if dishes %}
+            {% for dish in dishes %}
+            <div class="item">
+                <span>{{ dish.name }} — {{ "%.0f"|format(dish.price) }} ₽</span>
+                <form action="/cart/remove/{{ loop.index0 }}" method="post">
+                    <button type="submit" class="remove">убрать</button>
+                </form>
+            </div>
+            {% endfor %}
+            <div class="total">Итого: {{ "%.0f"|format(total) }} ₽</div>
+            <form action="/checkout" method="post">
+                <label>Ваше имя:</label>
+                <input type="text" name="customer_name" required minlength="2" maxlength="50">
+                <label>Телефон:</label>
+                <input type="tel" name="phone" required minlength="6" maxlength="20" placeholder="+7 900 000-00-00">
+                <button type="submit" class="submit-btn">Оформить заказ</button>
+            </form>
+        {% else %}
+            <p class="empty">Корзина пуста.</p>
+            <p><a href="/">← Вернуться в меню</a></p>
+        {% endif %}
+    </div>
+</body>
+</html>
