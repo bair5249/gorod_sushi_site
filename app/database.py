@@ -1,7 +1,14 @@
+import os
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, declarative_base
+from sqlalchemy.orm import sessionmaker, declarative_base  # и всё, что у тебя было дальше
 
-DATABASE_URL = "postgresql://sushi_user:sushi_pass@localhost:5432/sushi"
+load_dotenv()
+
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./app.db")
+
+if DATABASE_URL.startswith("sqlite"):
+    print("Внимание: DATABASE_URL не задана, работаем на SQLite (файл app.db)")
 
 engine = create_engine(DATABASE_URL)
 
